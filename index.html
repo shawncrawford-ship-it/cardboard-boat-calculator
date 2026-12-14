@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cardboard Boat Challenge | Check Your Work</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7fa;color:#142b40;font:16px/1.5 system-ui,Arial,sans-serif}main{max-width:850px;margin:auto;padding:24px}header{border-bottom:4px solid #087e8b;padding-bottom:12px;margin-bottom:18px}h1{font-size:clamp(1.5rem,4vw,2.15rem);line-height:1.15;margin:0 0 8px}h2{font-size:1.15rem;margin:0 0 12px}p{margin:6px 0 12px}.eyebrow{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;font-weight:750;color:#096b75}.panel{background:white;border:1px solid #cbd5df;border-radius:12px;padding:18px;margin-bottom:14px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}label{display:block;font-weight:650;font-size:.9rem}input{width:100%;font:inherit;padding:10px;margin-top:4px;border:1px solid #8599ac;border-radius:6px;background:white;color:#142b40}input:focus,button:focus-visible{outline:3px solid #0e8497;outline-offset:2px}.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.metric{padding:12px;background:#f1f6f9;border-radius:8px}.metric span{display:block;font-size:.85rem}.metric strong{font-size:1.35rem;display:block;overflow-wrap:anywhere}.status{padding:12px;border-left:5px solid #527080;background:#eef4f7;margin-top:16px;font-weight:650}.status.pass{border-color:#147348;background:#e7f5ec;color:#155c3b}.status.fail{border-color:#ae382c;background:#fff0ee;color:#8c271d}.status.invalid{border-color:#96620a;background:#fff7e3;color:#744b08}.bar{height:12px;background:#e0e7ee;border-radius:6px;overflow:hidden;margin:4px 0 10px}.bar div{height:100%;background:#087e8b;width:0;transition:width .15s}.bar.req div{background:#64788a}.bar.actual.fail div{background:#ae382c}.bar.actual.pass div{background:#147348}.barlabel{display:flex;justify-content:space-between;gap:10px;font-size:.85rem}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}button{font:inherit;font-weight:650;border:1px solid #08727e;border-radius:6px;background:white;color:#075c66;padding:9px 14px;cursor:pointer}button:hover{background:#e8f5f5}.small{font-size:.84rem;color:#43576a}.formula{font-family:ui-monospace,Consolas,monospace;font-size:.87rem;overflow-wrap:anywhere}summary{cursor:pointer;font-weight:650}footer{font-size:.83rem;color:#43576a} @media(max-width:520px){main{padding:12px}.panel{padding:13px}.grid{grid-template-columns:1fr}.metric strong{font-size:1.1rem}.results{gap:8px}}
+</style>
+</head>
+<body><main>
+<header><div class="eyebrow">Principles of Applied Engineering</div><h1>Cardboard Boat Challenge</h1><h2>Interactive calculator: Check your work</h2><p>Complete your calculations by hand first. Then enter your team's values below to check your design. Results update automatically.</p></header>
+<section class="panel" aria-labelledby="weightHeading"><h2 id="weightHeading">1. Enter your weights (pounds)</h2><div class="grid">
+<label for="p1">Passenger 1<input id="p1" type="number" min="0" step="any" value="120"></label>
+<label for="p2">Other passenger(s) combined<input id="p2" type="number" min="0" step="any" value="130"></label>
+<label for="bw">Estimated boat weight<input id="bw" type="number" min="0" step="any" value="20"></label></div><p><strong>Total combined weight: <output id="total">270 lbs</output></strong></p><div class="small">Include all passengers, cardboard, tape and other materials. Enter 0 for unused passenger spaces. Use estimated weights if needed.</div></section>
+<section class="panel" aria-labelledby="sizeHeading"><h2 id="sizeHeading">2. Enter your boat dimensions (inches)</h2><div class="grid">
+<label for="l">Length<input id="l" type="number" min="0" step="any" value="60"></label><label for="w">Width<input id="w" type="number" min="0" step="any" value="24"></label><label for="h">Height<input id="h" type="number" min="0" step="any" value="12"></label></div><p class="small">Use outside dimensions of a rectangular, flat-bottom boat with straight vertical sides.</p></section>
+<section class="panel" aria-labelledby="resultHeading"><h2 id="resultHeading">3. Check your results</h2><div class="results" aria-live="polite">
+<div class="metric"><span>Minimum displacement volume</span><strong id="min">7,480 in³</strong></div><div class="metric"><span>Required design volume (50% submerged)</span><strong id="req">14,959 in³</strong></div><div class="metric"><span>Actual boat volume</span><strong id="vol">17,280 in³</strong></div><div class="metric"><span>Total design weight capacity</span><strong id="cap">311.90 lbs</strong></div><div class="metric"><span>Estimated draft (depth in water)</span><strong id="draft">5.19 in</strong></div><div class="metric"><span>Estimated freeboard (above water)</span><strong id="free">6.81 in</strong></div></div>
+<div id="status" class="status" role="status"></div><p id="difference" class="small"></p>
+<div class="barlabel"><span>Required design volume</span><span id="reqLabel"></span></div><div class="bar req" aria-hidden="true"><div id="reqBar"></div></div><div class="barlabel"><span>Actual boat volume</span><span id="volLabel"></span></div><div id="actualTrack" class="bar actual" aria-hidden="true"><div id="volBar"></div></div>
+<div class="actions"><button type="button" id="passExample">Example: meets target</button><button type="button" id="failExample">Example: too small</button><button type="button" id="clear">Clear inputs</button></div></section>
+<section class="panel"><details open><summary>Formulas to show your work</summary><p class="formula">Total weight = passenger weights + boat weight</p><p class="formula">Minimum displacement = total weight ÷ 0.0361</p><p class="formula">Required design volume = minimum displacement × 2</p><p class="formula">Actual volume = length × width × height</p><p class="formula">Design capacity = actual volume × 0.0361 ÷ 2</p><p class="small">Keep full precision until the final answer. Round required volumes up. The factor of 2 targets at least half the boat's height above water at full load.</p></details></section>
+<footer><strong>Safety:</strong> This is a buoyancy estimate for fresh water, not a guarantee of safety. Pointed or sloped hulls need a different volume calculation. Test structural strength, leaks and stability with supervised non-human loads before anyone rides; wear life jackets and follow teacher instructions.</footer>
+</main><script>
+'use strict';
+const ids=['p1','p2','bw','l','w','h'];
+const el=id=>document.getElementById(id);
+const fmt=(n,d=0)=>n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const unit=(n,u,d=0)=>fmt(n,d)+' '+u;
+function calculate(){
+ const vals=ids.map(id=>el(id).valueAsNumber);
+ const valid=vals.every(Number.isFinite)&&vals.every(v=>v>=0)&&vals.slice(3).every(v=>v>0)&&vals.slice(0,3).reduce((a,b)=>a+b,0)>0;
+ const [p1,p2,bw,l,w,h]=vals;const total=p1+p2+bw;
+ el('total').textContent=vals.slice(0,3).every(v=>Number.isFinite(v)&&v>=0)?unit(total,'lbs',2):'—';
+ if(!valid){['min','req','vol','cap','draft','free','reqLabel','volLabel'].forEach(id=>el(id).textContent='—');el('status').className='status invalid';el('status').textContent='Enter non-negative weights, a positive total weight and positive dimensions.';el('difference').textContent='';el('reqBar').style.width=el('volBar').style.width='0%';el('actualTrack').className='bar actual';return;}
+ const min=total/0.0361,req=min*2,vol=l*w*h,cap=vol*0.0361/2,draft=total/(l*w*0.0361),free=h-draft,pass=vol>=req;
+ if(![min,req,vol,cap,draft,free].every(Number.isFinite)){el('status').className='status invalid';el('status').textContent='Measurements are too large. Enter realistic values.';['min','req','vol','cap','draft','free','reqLabel','volLabel'].forEach(id=>el(id).textContent='—');el('difference').textContent='';el('reqBar').style.width=el('volBar').style.width='0%';return;}
+ el('min').textContent=unit(Math.ceil(min),'in³');el('req').textContent=unit(Math.ceil(req),'in³');el('vol').textContent=unit(vol,'in³',Number.isInteger(vol)?0:2);el('cap').textContent=unit(cap,'lbs',2);el('draft').textContent=draft>=h?'At/over rim':unit(draft,'in',2);el('free').textContent=free<=0?'None':unit(free,'in',2);
+ el('status').className='status '+(pass?'pass':'fail');el('status').textContent=pass?'PASS — Meets the 50% buoyancy design target.':draft>=h?'FAIL — Calculated waterline reaches or exceeds the rim.':'FAIL — Increase boat volume to meet the 50% design target.';
+ el('difference').textContent=pass?unit(vol-req,'in³',2)+' of extra design volume.':unit(Math.ceil(req-vol),'in³')+' of additional volume needed (rounded up).';
+ el('reqLabel').textContent=unit(Math.ceil(req),'in³');el('volLabel').textContent=el('vol').textContent;const max=Math.max(req,vol);el('reqBar').style.width=(req/max*100)+'%';el('volBar').style.width=(vol/max*100)+'%';el('actualTrack').className='bar actual '+(pass?'pass':'fail');
+}
+function example(length){[120,130,20,length,24,12].forEach((v,i)=>el(ids[i]).value=v);calculate();}
+ids.forEach(id=>el(id).addEventListener('input',calculate));el('passExample').addEventListener('click',()=>example(60));el('failExample').addEventListener('click',()=>example(48));el('clear').addEventListener('click',()=>{ids.forEach(id=>el(id).value='');calculate();el('p1').focus();});calculate();
+</script></body></html>
